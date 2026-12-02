@@ -1,8 +1,10 @@
 # GridRoll
 
-[English](README.md) · **简体中文** · [日本語](README.ja.md) · [Deutsch](README.de.md)
+[English](README.md) · **简体中文** · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português (Brasil)](docs/languages/README.pt-BR.md) · [한국어](docs/languages/README.ko.md) · [Italiano](docs/languages/README.it.md) · [Русский](docs/languages/README.ru.md) · [Polski](docs/languages/README.pl.md)
 
 PandaKB GridRoll 的 ZMK 固件：47 键、左旋钮、右 PAW3222 轨迹球，支持 USB／蓝牙、ZMK Studio 和 DYA Studio。**右侧连接电脑，左侧无线连接右侧**；设备名称均为 **GridRoll**。本仓库仅含固件与使用文档，不分发 PCB、原理图、布线或内部电路资料。
+
+[默认键位与快速上手](#default-keymap)
 
 ## 下载与更新
 
@@ -16,21 +18,116 @@ PandaKB GridRoll 的 ZMK 固件：47 键、左旋钮、右 PAW3222 轨迹球，�
 
 分别烧录对应侧正常固件。**普通更新不要刷 reset**，它会清除设置和配对。首次安装参照[启动程序流程](docs/first-flash.md)；产物保留 30 天，编译通过不代表实物验收通过。
 
-## 四层默认配列
+<a name="default-keymap"></a>
 
-| 层 | 用途与进入方式 | 旋钮顺时针／逆时针 |
-|---|---|---|
-| L0 Base | QWERTY，左空格、右回车均为普通按键 | 上滚／下滚 |
-| L1 Mouse | 拨球自动进入，或 Fn+B 手动进入、Esc 退出 | 上滚／下滚 |
-| L2 Symbols | 按住左空格左边的 Symbols | 上滚／下滚 |
-| L3 Function | 按住右回车右边的 Fn，同时作为轨迹球滚动层 | 音量加／减 |
-| L4～L7 | 可编辑空层，所有键和旋钮均无动作 | 无 |
+## 默认键位
+
+<a name="quick-start"></a>
+
+### 快速上手
+
+| 想做什么 | 怎么按 |
+| --- | --- |
+| 使用四个方向键 | 按住右侧回车旁的 **Fn**，轻按右侧 **M／,／.／/**，分别发送 **←／↓／↑／→**。 |
+| 输入数字和符号 | 按住左侧空格旁的 **Symbols**。主行是数字 **1～0**，顶行和第三行是符号。 |
+| 切换蓝牙设备 | 按住右侧 **Fn**，轻按左侧 **A／S／D／F／G** 选择主机槽 **0～4**。 |
+| 用按键点击鼠标 | 拨球进入鼠标层后，轻按右侧 **J** 左击、**K** 右击。手动进入时按住 **Fn**、轻按左侧 **B** 后松开 Fn。轻按左侧 **Esc** 退出。 |
+| 精细移动指针 | 在鼠标层按住左空格位置并拨球，速度降至 1/4，松开恢复。 |
+| 用轨迹球滚动 | 在基础层按住右侧 **Fn**，或在鼠标层按住右侧 **M**，同时拨动轨迹球。 |
+
+基础配列是 QWERTY，共八层。L0～L3 有默认键位，L4～L7 可编辑，默认按键和旋钮均无动作。
+
+[0 · 基础层（QWERTY）](#layer-0) · [1 · 鼠标层](#layer-1) · [2 · 符号层](#layer-2) · [3 · 功能层](#layer-3) · [4 · 自定义层 4](#layer-4) · [5 · 自定义层 5](#layer-5) · [6 · 自定义层 6](#layer-6) · [7 · 自定义层 7](#layer-7) · [组合键](#combos) · [宏](#macros) · [其他按键行为](#other-key-behaviors)
+
+图中普通标签表示按下时的动作。`Hold L2/L3` 表示按住期间启用该层，`Go L0/L1` 表示按下切层，`TRNS` 表示透传到下一个有效的下层键位，`—` 表示无动作。小字数字是物理键位序号，圆形为轨迹球开口。
 
 基础层底行：Ctrl、Alt、GUI、旋钮中键、Symbols、**空格**｜**回车**、Fn、轨迹球开口、左、下、右。原第三行右端回车改为右 Shift。[查看全部键值与八张键位图](docs/keymap.md)。
 
-**保存过的 Studio 布局不会被刷机覆盖。** 采用这次四层布局前，先导出旧布局，再在 **ZMK Studio 恢复默认键位并保存**，不用清除配对。DYA 旋钮参数独立保存：L0～L2 设为上下滚轮，L3 音量加减，L4～L7 无动作；其余参数按需保留。
+**保存过的 Studio 布局不会被刷机覆盖。** 采用这次四层布局前，先记录现有键位，再在 **ZMK Studio 恢复默认键位并保存**，不用清除配对。DYA 旋钮参数独立保存：L0～L2 设为上下滚轮，L3 音量加减，L4～L7 无动作；其余参数按需保留。
 
-## 轨迹球
+<a name="layer-0"></a>
+
+### 0 · 基础层（QWERTY）
+
+上电时启用。左空格和右回车均是普通按键，右侧底行有左、下、右三个方向键。
+
+![L0 · 基础层（QWERTY）](docs/keymap/layer-0.svg)
+
+<a name="layer-1"></a>
+
+### 1 · 鼠标层
+
+在打字保护期外拨球，或按住 Fn 并轻按 B 手动进入。轻按 Esc 回基础层。
+
+![L1 · 鼠标层](docs/keymap/layer-1.svg)
+
+<a name="layer-2"></a>
+
+### 2 · 符号层
+
+按住左空格左侧的 Symbols。主行输入数字。
+
+![L2 · 符号层](docs/keymap/layer-2.svg)
+
+<a name="layer-3"></a>
+
+### 3 · 功能层
+
+按住右回车右侧的 Fn。在鼠标层也可按住 M 进入该层并拨球滚动。顶行发送 F1～F12。
+
+![L3 · 功能层](docs/keymap/layer-3.svg)
+
+<a name="layer-4"></a>
+
+### 4 · 自定义层 4
+
+在 ZMK Studio 选择自定义层并分配键位，再给基础层上容易够到的键绑定对应层号的 **Momentary Layer**。保存后按住该键即可使用该层。修改源码时，可在可达层使用 `&mo 4` 到 `&mo 7`。
+
+![L4 · 自定义层 4](docs/keymap/layer-4.svg)
+
+<a name="layer-5"></a>
+
+### 5 · 自定义层 5
+
+按 [L4](#layer-4) 的方法分配键位和进入键。
+
+![L5 · 自定义层 5](docs/keymap/layer-5.svg)
+
+<a name="layer-6"></a>
+
+### 6 · 自定义层 6
+
+按 [L4](#layer-4) 的方法分配键位和进入键。
+
+![L6 · 自定义层 6](docs/keymap/layer-6.svg)
+
+<a name="layer-7"></a>
+
+### 7 · 自定义层 7
+
+按 [L4](#layer-4) 的方法分配键位和进入键。
+
+![L7 · 自定义层 7](docs/keymap/layer-7.svg)
+
+<a name="combos"></a>
+
+## 组合键
+
+默认固件没有配置 ZMK 同时按键触发的 Combo。Fn 快捷键通过按住层键、再轻按目标键来执行。拨球也可自动启用鼠标层。
+
+<a name="macros"></a>
+
+## 宏
+
+默认固件没有配置 ZMK 宏。
+
+<a name="other-key-behaviors"></a>
+
+## 其他按键行为
+
+左旋钮在 L0～L2 顺时针上滚、逆时针下滚，在 L3 调高／调低音量。基础层按下旋钮发送鼠标中键。
+
+### 轨迹球
 
 默认采用已确认的原生 **798 CPI，约 800 DPI**，不做额外补偿。DYA 正常倍率为 1/1 时，L1 **左手第 4 行第 6 列（左空格位置）**按住为 1/4 速度，等效约 **200 DPI**，松开恢复。自定义 DYA 倍率会改变等效速度。
 
@@ -42,7 +139,7 @@ J 左键、K 右键、H 中键、L 后退、分号前进；U/I 上下滚轮、O/
 
 与右侧 GridRoll 配对。Fn+A/S/D/F/G 选择主机槽 0～4；需要重配当前槽时才用 Fn+Z。**Fn+X 选有线，Fn+C 选蓝牙**。USB 被电脑识别后自动优先有线，充电器不强制切换；手动蓝牙保持到下一次 USB 接入，拔线回退已连接蓝牙。
 
-**两种 Studio 始终免解锁**，空闲／断连不重新上锁；浏览器串口或蓝牙授权仍需由用户选择。有线设置连接右侧 USB、选 USB 输出及对应串口，关闭占用同一串口的其他网页。
+**两种 Studio 始终免解锁**，空闲／断连不重新上锁；浏览器串口或蓝牙授权仍需由用户选择。通过 [ZMK Studio](https://zmk.studio/) 或 [DYA Studio](https://studio.dya.cormoran.works/) 有线设置时，连接右侧 USB、选 USB 输出及对应串口，关闭占用同一串口的其他网页。
 
 无线 DYA 设置：先配对到当前电脑并选择蓝牙输出（Fn+C），按 **Fn+V** 开放最长 **60s** 的发现窗口，再点 DYA 蓝牙连接并重新扫描。主机新连接或从 USB 选到 BLE 也会开放一次。空闲、USB 输出、断开或到期关闭额外广播；普通操作不会反复续期，结束广播不主动断开已建立的设置会话。**这是发现键，不是解锁键。**
 
@@ -56,4 +153,4 @@ J 左键、K 右键、H 中键、L 后退、分号前进；U/I 上下滚轮、O/
 
 发现窗口不伪造输入来阻止休眠，也不持续广播；原有运动中断、BLE 8ms 合并报告及 USB 即时输出保留。实际电流、延迟与唤醒可靠性待测。
 
-[维护](docs/maintenance.md) · [固件兼容](docs/hardware.md) · [验证记录](docs/validation.md)。依赖保持固定，独立代码 MIT，依赖许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+[维护](docs/maintenance.md) · [固件兼容](docs/hardware.md) · [验证记录](docs/validation.md)。依赖保持固定，独立代码采用 [MIT](LICENSE) 许可，依赖许可见[第三方声明](THIRD_PARTY_NOTICES.md)。

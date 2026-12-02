@@ -7,7 +7,7 @@ not bypass Bluetooth pairing.
 ## Using this update
 
 1. Flash the right application firmware. For a previously Studio-saved layout,
-   connect right USB first, export the old layout, restore the stock **keymap**
+   connect right USB first, record your current bindings, restore the stock **keymap**
    in ZMK Studio, and save. No settings-reset flash is needed.
 2. Use the Bluetooth profile paired to this computer. In the four-layer default
    layout, Fn+A/S/D/F/G select profiles 0–4. Select BLE output with **Fn+C**.
