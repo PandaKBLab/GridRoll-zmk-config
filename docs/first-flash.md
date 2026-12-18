@@ -2,7 +2,7 @@
 
 全新模块没有 USB 启动程序；直接拖入 UF2 无法首次安装。左右使用相同 `GridRoll-first-flash.hex`，然后分别安装左右应用。
 
-标准 Actions 只提供一个 GridRoll-firmware ZIP，其中仅包含左手、右手和 settings-reset 三个 UF2。以下首次烧录 HEX 需单独从源码构建，不包含在标准下载包中；已有启动程序的键盘只需使用标准包中的左右 UF2。
+标准 Actions 只提供一个 GridRoll-firmware ZIP，其中仅包含左手、右手和 settings-reset 三个 UF2。工厂样机的 SWD 首刷 HEX 由 [factory/bootloader 分支](https://github.com/PandaKBLab/GridRoll-zmk-config/tree/factory/bootloader) 单独构建，仅限内部测试；已有启动程序的键盘只需使用标准包中的左右 UF2。
 
 ## 首次包内容
 

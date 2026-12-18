@@ -1,0 +1,65 @@
+name: GridRoll factory bootloader (SWD only)
+run-name: "FACTORY TEST - SWD ONLY - no keyboard UF2 / 仅限样机首刷"
+on:
+  push:
+    branches: [factory/bootloader]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gridroll-factory-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bootloader:
+    if: github.repository == 'PandaKBLab/GridRoll-zmk-config' && github.ref == 'refs/heads/factory/bootloader'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install locked tooling
+        run: |
+          python3 -m venv /tmp/gridroll-tools
+          /tmp/gridroll-tools/bin/pip install -r ci/requirements.lock
+          echo /tmp/gridroll-tools/bin >> "$GITHUB_PATH"
+          curl -fLsS --retry 3 https://developer.arm.com/-/media/Files/downloads/gnu/12.3.rel1/binrel/arm-gnu-toolchain-12.3.rel1-x86_64-arm-none-eabi.tar.xz -o /tmp/arm-toolchain.tar.xz
+          echo '12a2815644318ebcceaf84beabb665d0924b6e79e21048452c5331a56332b309  /tmp/arm-toolchain.tar.xz' | sha256sum --check
+          tar -xf /tmp/arm-toolchain.tar.xz -C /tmp
+          echo /tmp/arm-gnu-toolchain-12.3.rel1-x86_64-arm-none-eabi/bin >> "$GITHUB_PATH"
+      - name: Fetch pinned Adafruit bootloader
+        run: |
+          revision=$(python -c 'import json; print(json.load(open("bootloader/upstream.json"))["revision"])')
+          git init -q /tmp/gridroll-bootloader
+          git -C /tmp/gridroll-bootloader fetch --depth=1 https://github.com/adafruit/Adafruit_nRF52_Bootloader "$revision"
+          git -C /tmp/gridroll-bootloader checkout --detach FETCH_HEAD
+          git -C /tmp/gridroll-bootloader submodule update --init --depth 1
+      - name: Build GridRoll and upstream regression targets
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          python scripts/build_bootloader.py --source /tmp/gridroll-bootloader --out artifacts
+      - name: Verify and stage only the GridRoll first-flash HEX
+        run: |
+          python scripts/package_factory.py
+          (cd factory-package && sha256sum --check SHA256SUMS.txt)
+          {
+            echo '## Factory test only · SWD 首刷专用'
+            echo 'For keyboard updates, use [main / GridRoll-firmware](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/workflows/build.yml?query=branch%3Amain).'
+            echo '普通用户请下载 main 的 GridRoll-firmware。本包没有 UF2。'
+            echo
+            echo 'One HEX for both halves. Test USB IDs only. No hardware test was performed.'
+            echo
+            echo '~~~'
+            head -n 1 factory-package/SHA256SUMS.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload factory SWD test package only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: GridRoll-FACTORY-TEST-SWD-ONLY-NO-UF2
+          path: factory-package/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,26 @@
+GridRoll • FACTORY TEST ONLY • SWD ONLY • NO UF2
+仅限标准 GridRoll 样机首刷。普通键盘更新请返回 main。
+For normal keyboard updates, download GridRoll-firmware from main.
+https://github.com/PandaKBLab/GridRoll-zmk-config/actions/workflows/build.yml?query=branch%3Amain
+
+适用型号为标准 GridRoll，E73-2G4M08S1C / nRF52840。禁止用于 GridRollDG 或 nRF52832。
+两侧空白模块通过 SWD 分别写入 SWD-ONLY/GridRoll-first-flash.hex。不要把 HEX 拖入 USB 磁盘。
+镜像包含 MBR、S140 6.1.1、Adafruit 0.11.0 GridRoll BL 及 UICR 配置，不含键盘应用。
+擦除已有芯片会清除固件、键位及配对。写入后校验并读回以下 32 位值。
+0x10001014 = 0x000F4000
+0x10001018 = 0x000FE000
+0x10001304 = 0x00000005
+
+完全断电后重新连接 USB，空白应用区应进入 GRIDROLL 磁盘。
+每次只连接一侧。左旋钮侧刷 GridRoll-left.uf2，右轨迹球侧刷 GridRoll-right.uf2。
+空白新板无需刷 settings-reset。普通升级也无需刷它。此文件会清除设置和配对。
+
+Use the same SWD HEX on both blank halves of the standard GridRoll only.
+Never drag the HEX onto a USB drive. Erasing an existing device destroys saved data.
+Power cycle, then use the matching UF2 from main on each half, one half at a time.
+Left = encoder. Right = trackball. Do not install settings-reset for routine updates.
+
+仅供内部测试。当前 USB 测试标识不能用于出货或量产。尚未实机验证。
+Internal tests only. Replace the test USB IDs before distribution or manufacture.
+https://pid.codes/1209/0001/
+https://pid.codes/1209/0002/

@@ -16,5 +16,5 @@
 #define UF2_PRODUCT_NAME      "GridRoll Bootloader"
 #define UF2_VOLUME_LABEL      "GRIDROLL"
 #define UF2_BOARD_ID          "nRF52840-GridRoll-E73-v1"
-#define UF2_INDEX_URL         "https://github.com/WELL-XX/GridRoll"
+#define UF2_INDEX_URL         "https://github.com/PandaKBLab/GridRoll-zmk-config"
 #endif

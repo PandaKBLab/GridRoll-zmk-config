@@ -1,152 +1,22 @@
-# GridRoll
+# GridRoll 工厂首刷测试分支 · SWD only
 
-**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português (Brasil)](docs/languages/README.pt-BR.md) · [한국어](docs/languages/README.ko.md) · [Italiano](docs/languages/README.it.md) · [Русский](docs/languages/README.ru.md) · [Polski](docs/languages/README.pl.md)
+> [!WARNING]
+> **普通用户请回到 [main](https://github.com/PandaKBLab/GridRoll-zmk-config/tree/main)，下载 [GridRoll-firmware](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/workflows/build.yml?query=branch%3Amain)。**
+> 本分支只提供空白主控的 SWD 首刷 HEX。这里没有键盘升级用的 UF2。
+>
+> **For keyboard updates, use [main](https://github.com/PandaKBLab/GridRoll-zmk-config/tree/main).** This branch builds the SWD bootstrap for blank GridRoll test boards only.
 
-ZMK firmware for PandaKB GridRoll: 47 keys, a left encoder, a right PAW3222 trackball, USB/Bluetooth, ZMK Studio and DYA Studio. The **right half connects to the computer**, the left connects to it wirelessly. Keyboard, USB and Bluetooth name: **GridRoll**.
+## 构建和下载
 
-This repository distributes firmware and user documentation. It does not distribute PCB projects, schematics, routing, netlists or internal circuit documents.
+- 推送到 `factory/bootloader` 自动运行[首刷构建](https://github.com/PandaKBLab/GridRoll-zmk-config/actions?query=branch%3Afactory%2Fbootloader)。
+- 需要重新编译时，打开 [Build GridRoll firmware](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/workflows/build.yml)，点 **Run workflow**，在分支下拉框选 **factory/bootloader** 并启动。保持默认 main 会构建客户用 UF2。
+- 在运行标题标有 **FACTORY TEST** 的成功记录里下载 **GridRoll-FACTORY-TEST-SWD-ONLY-NO-UF2**。保留 7 天。公开仓库的产物可供有读取权限的登录用户下载。
+- 解压后先读 `READ-ME-FIRST.txt`。用 `SHA256SUMS.txt` 校验文件，`build.json` 记录提交、工具链和上游版本。包内只有一份可烧录文件 `SWD-ONLY/GridRoll-first-flash.hex`。
 
-[Default keymap and quick start](#default-keymap)
+## 适用硬件
 
-## Download and update
+标准 GridRoll，E73-2G4M08S1C（nRF52840），左右手共用。禁止用于 GridRollDG、nRF52832 或其他开发板。先用 SWD 安装首刷镜像，再逐侧安装 main 的应用。左侧为旋钮，右侧为轨迹球。详见[首次烧录与恢复](docs/first-flash.md)。
 
-Open a successful [Build GridRoll firmware](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/workflows/build.yml) run and download the single **GridRoll-firmware** ZIP. It contains exactly:
+当前 [1209:0001](https://pid.codes/1209/0001/) 和 [1209:0002](https://pid.codes/1209/0002/) 只供内部测试。量产和交付前须更换 USB 标识并实测。构建成功只表示通过了文件和地址校验。
 
-- **GridRoll-left.uf2**
-
-- **GridRoll-right.uf2**
-
-- **GridRoll-settings-reset.uf2**
-
-Flash each application to its matching half. **Do not flash settings-reset for a normal update**: it clears settings and pairing. First installation uses the separate [bootloader procedure](docs/first-flash.md). Artifacts remain available for 30 days. A build pass is software validation, not a physical device test.
-
-## Default keymap
-
-### Quick start
-
-| To do this | Press these keys |
-| --- | --- |
-| Use all four arrow keys | Hold **Fn** (right half, beside Enter) and tap **M / , / . / /** on the right half for **← / ↓ / ↑ / →**. |
-| Type numbers and symbols | Hold **Symbols** (left half, beside Space). Numbers **1–0** are on the home row. Punctuation and other symbols fill the top and third rows. |
-| Switch Bluetooth devices | Hold **Fn** and tap **A / S / D / F / G** on the left half to select profiles **0–4**. |
-| Click with the keyboard | Move the ball to enter Mouse, then tap **J** on the right half for left click or **K** for right click. For manual Mouse, hold **Fn**, tap left **B**, then release Fn. Tap left **Esc** to exit. |
-| Move the pointer precisely | In Mouse, hold the left **Space** position while moving the ball for one-quarter speed. Release it to resume normal speed. |
-| Scroll with the trackball | Hold right **Fn** in Base or right **M** in Mouse while moving the ball. |
-
-GridRoll starts in QWERTY and exposes eight layers. L0–L3 have default bindings. L4–L7 are editable layers with no default key or encoder action.
-
-[0 · Base (QWERTY)](#layer-0) · [1 · Mouse](#layer-1) · [2 · Symbols](#layer-2) · [3 · Function](#layer-3) · [4 · Custom layer 4](#layer-4) · [5 · Custom layer 5](#layer-5) · [6 · Custom layer 6](#layer-6) · [7 · Custom layer 7](#layer-7) · [Combos](#combos) · [Macros](#macros) · [Other key behaviors](#other-key-behaviors)
-
-In the diagrams, a plain label is the action on press, `Hold L2/L3` activates that layer while held, `Go L0/L1` switches layers on press, `TRNS` uses the binding from the next active lower layer, and `—` means no action. Small numbers mark physical positions. The circle marks the trackball opening.
-
-The third row ends in right Shift. See [all 376 exact bindings](docs/keymap.md).
-
-**Saved layouts override source defaults.** To adopt this four-layer arrangement, record your current bindings, use **ZMK Studio's keymap Restore Stock Settings**, and save. This does not require a pairing reset. DYA encoder overrides are separate: set L0–L2 to wheel up/down, L3 to volume up/down, L4–L7 to no action. Preserve your other DYA parameters.
-
-<a name="layer-0"></a>
-
-### 0 · Base (QWERTY)
-
-Active at startup. Left Space and right Enter are ordinary keys. The bottom-right three arrow keys are Left, Down and Right.
-
-![L0 · Base (QWERTY)](docs/keymap/layer-0.svg)
-
-<a name="layer-1"></a>
-
-### 1 · Mouse
-
-Move the ball outside the typing guard, or hold Fn and tap B for manual access. Tap Esc to return to Base.
-
-![L1 · Mouse](docs/keymap/layer-1.svg)
-
-<a name="layer-2"></a>
-
-### 2 · Symbols
-
-Hold Symbols, immediately left of the left Space key. Numbers are on the home row.
-
-![L2 · Symbols](docs/keymap/layer-2.svg)
-
-<a name="layer-3"></a>
-
-### 3 · Function
-
-Hold Fn, immediately right of the right Enter key. In Mouse, hold M to enter Function and scroll with the ball. The top row sends F1–F12.
-
-![L3 · Function](docs/keymap/layer-3.svg)
-
-<a name="layer-4"></a>
-
-### 4 · Custom layer 4
-
-In ZMK Studio, select a custom layer, assign its keys, and put a **Momentary Layer** binding for its number on an accessible Base key. Save, then hold the assigned key to use the layer. In source, use `&mo 4` through `&mo 7` from an accessible layer.
-
-![L4 · Custom layer 4](docs/keymap/layer-4.svg)
-
-<a name="layer-5"></a>
-
-### 5 · Custom layer 5
-
-Assign keys and a layer trigger as described for [L4](#layer-4).
-
-![L5 · Custom layer 5](docs/keymap/layer-5.svg)
-
-<a name="layer-6"></a>
-
-### 6 · Custom layer 6
-
-Assign keys and a layer trigger as described for [L4](#layer-4).
-
-![L6 · Custom layer 6](docs/keymap/layer-6.svg)
-
-<a name="layer-7"></a>
-
-### 7 · Custom layer 7
-
-Assign keys and a layer trigger as described for [L4](#layer-4).
-
-![L7 · Custom layer 7](docs/keymap/layer-7.svg)
-
-## Combos
-
-The default keymap defines no simultaneous-press ZMK combos. Fn shortcuts work by holding a layer key and then pressing the target key. Trackball movement can also activate Mouse automatically.
-
-## Macros
-
-The default keymap defines no ZMK macros.
-
-## Other key behaviors
-
-On the left encoder, clockwise scrolls up and counterclockwise scrolls down in L0–L2. In L3, those directions raise and lower the volume. Pressing it in Base sends a middle click.
-
-### Trackball and mouse controls
-
-Native **798 CPI, about 800 DPI**, is the closest 38-CPI sensor step approved for this keyboard; no extra correction is applied. With DYA mouse scaling 1/1, holding **L1 left row 4 / column 6 (left Space position)** gives one quarter speed, about **200 effective DPI**; release restores normal speed. DYA speed settings remain effective.
-
-Mouse: **J left, K right, H middle click; L Back, semicolon Forward; U/I wheel up/down, O/P horizontal wheel**. Hold **M** in Mouse, or hold Fn from Base, for ball scrolling through the separate DYA scroll processor. Base letters remain letters.
-
-First valid ball movement enables Mouse outside a **200 ms typing guard**. Mouse exits **1200 ms** after the last pointer/wheel/button activity; held mouse/modifier/precision keys protect dragging. Ordinary transparent typing exits; Esc returns to Base. Fn+B enters a manual Mouse layer which Esc leaves. No idle polling is added. Keep DYA mouse Temp-layer enabled / target 1 / guard 200 / expiry 1200 when adopting these defaults.
-
-## USB, Bluetooth and both Studios
-
-Pair the computer with **GridRoll on the right half**. Fn+A/S/D/F/G select host profiles 0–4. Fn+Z clears only the selected profile when a new pairing is wanted. Normal updates keep bonds.
-
-New computer USB enumeration prefers USB automatically; a charge-only cable does not force it. **Fn+X selects USB, Fn+C selects BLE**. Manual BLE remains selected until the next USB connection; unplugging falls back to a connected host.
-
-**ZMK Studio and DYA Studio remain unlocked**: no edit-unlock key, idle relocking or disconnect relocking. Browser connection authorization is still selected by the user. For wired settings in [ZMK Studio](https://zmk.studio/) or [DYA Studio](https://studio.dya.cormoran.works/), connect right USB, select USB output and its serial port; close other pages using the same port.
-
-For **wireless DYA/Studio** on the currently paired computer: select BLE output (**Fn+C**), press **Fn+V**, then rescan/connect in DYA's Bluetooth picker. The discovery window lasts at most **60 seconds**, and closes earlier on keyboard idle, USB output or disconnection. A new BLE host connection or selection from USB also opens a window. Ordinary input does not endlessly renew it. Closing the advertising window does not deliberately disconnect an established settings session. This key opens discovery; it does not unlock editing.
-
-The previous firmware stopped advertising once the host connected, which can hide a working keyboard from the browser picker. The update adds bounded connected-host discovery plus the Studio service UUID in scan response, while retaining normal keyboard/battery/name discovery. Actual Windows/browser GATT connection and saved-setting behavior still require device verification. See [wireless settings steps and limits](docs/studio-wireless.md).
-
-DYA supports mouse/scroll and per-layer encoder settings. CI checks three pinned extension protocols and compiled unlocked transports; unimplemented sensor imaging features are not implied.
-
-## LEDs, power and wake
-
-Right red: waiting 100 ms/2 s for at most 30 s; connected on 2 s, then off. Each half's own estimated battery ≤15% gives 100 ms/30 s, clearing at ≥20%; USB suppresses it. Idle/sleep turns red off. Blue remains a hardware charging-cycle indication and does not uniquely prove full charge. See [LED policy](docs/led-status.md).
-
-Battery sampling uses the native single sampler every 60 s while active, stops in idle, and refreshes after wake. After **30 s** without input the keyboard idles; after **15 min** on battery it deep-sleeps. Press a key on each sleeping half to wake; ball/encoder motion is not a promised deep-sleep wake source. USB-powered halves remain awake. Save wireless Studio edits before timed battery sleep.
-
-The discovery window creates no artificial activity to defeat sleep. Normal connected use is not permanently advertising for Studio. Existing motion interrupts, 8 ms BLE motion batching, USB immediate output and the requested 7.5 ms host interval remain; the host negotiates actual radio timing. Current and wake reliability need physical testing.
-
-[Maintenance](docs/maintenance.md) · [Firmware compatibility](docs/hardware.md) · [Validation](docs/validation.md). Dependencies stay pinned. Original code is [MIT](LICENSE); see [third-party notices](THIRD_PARTY_NOTICES.md).
+维护时请保留本分支独立的工作流，勿将其合入 main。客户固件和说明在 [main](https://github.com/PandaKBLab/GridRoll-zmk-config/tree/main) 维护。
