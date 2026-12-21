@@ -4,6 +4,8 @@
 
 The right half requests a 7.5 ms split interval with zero peripheral latency. CI checks the generated configuration for both roles, including the diagnostic central, and checks the scan and split queue sizes. Hardware verification is pending for sustained input, ordering, key releases and connected-idle current. See the [USB typing test](maintenance.md#左手连续输入延迟排查). A firmware build cannot establish the cause of a one-second delay or measure end-to-end timing.
 
+[Actions run 50740438767](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/runs/50740438767) passed on `8b34acf`. The application images passed compiled-configuration and address checks. Left RAM was 40,432 B (+760 B) and right RAM was 121,592 B (+520 B) compared with [the previous build](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/runs/46797082951). The download contains the usual three UF2 files. Use just the matching left and right images for this test to preserve pairing and saved settings.
+
 ## Previous update — about 800 DPI, four layers and wireless discovery (2026-11-08)
 
 The user approved native 798 CPI as the closest 38-CPI step to 800 DPI, without additional compensation. Source now has Base/Mouse/Symbols/Function in L0–L3 and four empty editable slots L4–L7, each with 47 no-action bindings and no-action encoder defaults. Base left bottom-right is ordinary Space, right bottom-left ordinary Enter, and the former third-row Enter becomes right Shift. Precision stays at L1 left row 4 / column 6 and uses one quarter of the current DYA baseline (199.5 effective CPI at 1/1). Function is also the compiled ball-scroll layer (3); Mouse target remains 1. L0–L2 encoder is CW up/CCW down, L3 volume, L4–L7 no action.
@@ -101,7 +103,8 @@ During host-discovery troubleshooting, the user powered off the left half and re
 | Bluetooth discovery | Phone discovers the right half as GridRoll, with the left off and on | User-reported working after right reset |
 | Bluetooth host input | Pair a computer and use both halves on battery | Battery-powered host connection user-reported; complete input test pending |
 | BLE trackball latency | Compare continuous motion, stop response and scrolling with USB | Previous build stutter user-reported; new software checks passed, flash/physical test pending |
-| Split | Both halves reconnect after power cycling and sleep | Basic split input user-reported working; cycle/sleep tests pending |
+| Split input | With USB on the right, rapid left taps and alternating left/right presses arrive in order, including releases | Bursts and delays over one second reported before the split parameter change. Retest pending. |
+| Split reconnect | Both halves reconnect after power cycling and sleep | Cycle and sleep tests pending |
 | ZMK Studio | Right USB connects; edit/save without unlock and reconnect without relocking | Compiled unlocked policy, transports and RPC checks passed; physical test pending |
 | DYA | Keymap, mouse/scroll and encoder RPC work without unlock; saved values survive restart | Extension schema, read/write cross-decoding and compiled RPC checks passed; physical test pending |
 | Wireless Studio discovery | Paired HID still works; Fn+C then Fn+V makes GridRoll visible, connects, edits and saves; no extra advertising after idle/expiry | Native advertising, UUID, packet and window-policy checks passed; Windows/browser/GATT and current pending |
