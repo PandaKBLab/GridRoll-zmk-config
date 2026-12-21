@@ -1,6 +1,10 @@
 # Validation status
 
-## Current update — about 800 DPI, four layers and wireless discovery (2026-11-08)
+## Split typing over USB (2026-12-21)
+
+The right half requests a 7.5 ms split interval with zero peripheral latency. CI checks the generated configuration for both roles, including the diagnostic central, and checks the scan and split queue sizes. Hardware verification is pending for sustained input, ordering, key releases and connected-idle current. See the [USB typing test](maintenance.md#左手连续输入延迟排查). A firmware build cannot establish the cause of a one-second delay or measure end-to-end timing.
+
+## Previous update — about 800 DPI, four layers and wireless discovery (2026-11-08)
 
 The user approved native 798 CPI as the closest 38-CPI step to 800 DPI, without additional compensation. Source now has Base/Mouse/Symbols/Function in L0–L3 and four empty editable slots L4–L7, each with 47 no-action bindings and no-action encoder defaults. Base left bottom-right is ordinary Space, right bottom-left ordinary Enter, and the former third-row Enter becomes right Shift. Precision stays at L1 left row 4 / column 6 and uses one quarter of the current DYA baseline (199.5 effective CPI at 1/1). Function is also the compiled ball-scroll layer (3); Mouse target remains 1. L0–L2 encoder is CW up/CCW down, L3 volume, L4–L7 no action.
 

@@ -34,6 +34,7 @@ for name,entry in TARGETS.items():
         for flag in ['CONFIG_ZMK_KEYBOARD_NAME="GridRoll"',
                      'CONFIG_BT_DEVICE_NAME="GridRoll"',
                      "CONFIG_ZMK_BLE=y", "CONFIG_ZMK_SPLIT=y",
+                     "CONFIG_ZMK_SPLIT_BLE=y", "CONFIG_ZMK_KSCAN_EVENT_QUEUE_SIZE=16",
                      "CONFIG_ZMK_SLEEP=y", "CONFIG_ZMK_IDLE_TIMEOUT=30000",
                      "CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000",
                      "CONFIG_GRIDROLL_STATUS_LED=y", "CONFIG_ZMK_BATTERY_REPORTING=y",
@@ -70,6 +71,10 @@ for name,entry in TARGETS.items():
                      "CONFIG_GRIDROLL_PAW3222=y","CONFIG_ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y",
                      "CONFIG_ZMK_USB=y", 'CONFIG_USB_DEVICE_PRODUCT="GridRoll"',
                      "# CONFIG_BT_CTLR_PHY_2M is not set",
+                     "CONFIG_ZMK_SPLIT_BLE_PREF_INT=6",
+                     "CONFIG_ZMK_SPLIT_BLE_PREF_LATENCY=0",
+                     "CONFIG_ZMK_SPLIT_BLE_PREF_TIMEOUT=400",
+                     "CONFIG_ZMK_SPLIT_BLE_CENTRAL_POSITION_QUEUE_SIZE=32",
                      "CONFIG_BT_PERIPHERAL_PREF_MIN_INT=6",
                      "CONFIG_BT_PERIPHERAL_PREF_MAX_INT=6",
                      "CONFIG_BT_PERIPHERAL_PREF_LATENCY=0",
@@ -82,6 +87,8 @@ for name,entry in TARGETS.items():
         assert not any(line.startswith("CONFIG_ZMK_STUDIO_LOCK_IDLE_TIMEOUT_SEC=")
                        for line in config.splitlines()), f"{name}: Studio idle locking enabled"
     if name=="left":
+        assert "CONFIG_ZMK_SPLIT_BLE_PERIPHERAL_POSITION_QUEUE_SIZE=32" in config.splitlines()
+        assert "CONFIG_BT_GAP_AUTO_UPDATE_CONN_PARAMS=y" not in config.splitlines()
         assert "CONFIG_GRIDROLL_STUDIO_BLE_DISCOVERY=y" not in config.splitlines()
         assert "CONFIG_GRIDROLL_PRECISION=y" not in config.splitlines()
         assert "CONFIG_ZMK_LOW_PRIORITY_THREAD_STACK_SIZE=2048" in config.splitlines()
