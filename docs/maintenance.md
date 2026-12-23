@@ -51,6 +51,17 @@ GridRoll 的 PAW3222 安装方向在驱动输出时固定校正为 `X=-rawY`、`
 
 复测时先关闭持续使用的 Studio／DYA 页面，并用同一电脑比较 USB 输出、USB 供电且选择 BLE 输出、两侧纯电池 BLE 输出。确认连续移动没有拖尾、停球立即停止、短距离微调和 Scroll 层滚动正常；再测试按键同时输入、断电重连及深睡唤醒。如果只有纯电池模式卡顿，再测电源稳定性；如果两种 BLE 模式都卡顿，继续核查实际协商间隔、主机蓝牙适配器和射频环境。普通更新保留绑定，本次不要求清空设置。
 
+## 右手等待左手时的功耗与重连
+
+右手启动时寻找左手，或在分体连接断开后重新寻找左手，都使用被动扫描。固定版本的 ZMK 默认每 60 ms 扫描 30 ms。`patches/split-scan.patch` 将右手的分体扫描改为每 250 ms 扫描 12.5 ms，保留重复广播过滤，不设置扫描截止时间。准备建立分体连接时停扫。若停扫失败，释放刚预留的副手位置并重新尝试扫描。若启动失败，清除扫描中标记，允许下次请求重试。
+
+扫描窗口占比从 50% 降到 5%。整机电流还受主机连接、其他外设和实际调度影响，需用相同条件实测。首次配对或重新发现左手可能变慢。连接后仍请求 7.5 ms 间隔、零外设延迟、4 秒链路监督超时。该超时用于识别链路中断，与无操作计时分开。左手广播、主机蓝牙和 Studio 发现窗口不变。
+
+1. 每次用同一构建的左右常规 UF2，保留配对及保存的设置。以 [#16](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/runs/50741136427) 作对照。纯电池模式让电脑保持唤醒，先确认两侧能输入，再记录右手空闲电流。
+2. 关闭左手 60 秒，分别记录断连过渡和最后 30 秒的平均电流、累计电荷。重开后记录至首次正确输入的时间和漏键。重复 5 轮，保留最慢值。另测右手先启动、左手延迟上电和深睡后两侧按键唤醒。
+3. 两侧各按一次键后静置 20 分钟，观察第 4–5 分钟及第 15 分钟前后，不用按键打断。若自然出现高电流，记录分体断连事件、原因码与左手电源状态。仅凭电流相近无法确定自然掉线原因。若两半保持互联，继续查本地活动和轨迹球中断。
+4. 回归左手快速输入与松键、右手轨迹球、USB 和蓝牙输出、Studio 与 DYA 编辑和保存。需要回退时使用同一套 #16 左右 UF2，不刷 settings-reset。
+
 ## 低功耗、深睡与唤醒
 
 默认空闲超时为 30 秒，电池模式的深睡超时为 15 分钟。空闲保留蓝牙连接；深睡断开连接并在按键唤醒后重新启动。左右均保留矩阵 wakeup-source；两侧都已深睡时，分别按两侧按键，不保证单独唤醒一侧能通过蓝牙唤醒另一侧。
@@ -122,6 +133,9 @@ cd ../gridroll-workspace
 west update --narrow --fetch-opt=--filter=blob:none
 cd ../GridRoll
 python scripts/check_hardware.py
+# 在固定的 ZMK 工作区首次应用分体扫描补丁。其他补丁按 build.yml 的顺序应用。
+git -C ../gridroll-workspace/zmk apply "$PWD/patches/split-scan.patch"
+python scripts/test_split_scan.py --source ../gridroll-workspace/zmk/app/src/split/bluetooth/central.c
 cc -Wall -Wextra -Werror -std=c11 -Idrivers/input tests/test_sdio.c drivers/input/paw3222_sdio.c -o /tmp/gridroll-test-sdio
 /tmp/gridroll-test-sdio
 python scripts/build_firmware.py --workspace ../gridroll-workspace --out artifacts

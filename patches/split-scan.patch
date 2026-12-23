@@ -1,0 +1,33 @@
+diff --git a/app/src/split/bluetooth/central.c b/app/src/split/bluetooth/central.c
+index cdaf41d..d6cda0a 100644
+--- a/app/src/split/bluetooth/central.c
++++ b/app/src/split/bluetooth/central.c
+@@ -1047,6 +1047,9 @@ static bool split_central_eir_found(const bt_addr_le_t *addr) {
+     // Stop scanning so we can connect to the peripheral device.
+     int err = stop_scanning();
+     if (err < 0) {
++        // A failed scan stop must not strand the only slot in CONNECTING.
++        release_peripheral_slot(slot_idx);
++        start_scanning();
+         return false;
+     }
+
+@@ -1144,10 +1147,16 @@ static int start_scanning(void) {
+         return 0;
+     }
+
+-    // Start scanning otherwise.
++    // GridRoll: leave discovery running while the left half is absent. A
++    // 12.5 ms window every 250 ms also covers cold boot and directed adverts.
++    // Keep these settings separate from the connected link and host advertising.
++    static const struct bt_le_scan_param split_scan = BT_LE_SCAN_PARAM_INIT(
++        BT_LE_SCAN_TYPE_PASSIVE, BT_LE_SCAN_OPT_FILTER_DUPLICATE,
++        BT_GAP_MS_TO_SCAN_INTERVAL(250), BT_GAP_US_TO_SCAN_WINDOW(12500));
+     is_scanning = true;
+-    int err = bt_le_scan_start(BT_LE_SCAN_PASSIVE, split_central_device_found);
++    int err = bt_le_scan_start(&split_scan, split_central_device_found);
+     if (err < 0) {
++        is_scanning = false;
+         LOG_ERR("Scanning failed to start (err %d)", err);
+         return err;
+     }

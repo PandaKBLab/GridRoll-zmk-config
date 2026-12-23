@@ -63,6 +63,11 @@ jobs:
           git -C /tmp/gridroll-workspace/zmk apply --check "$GITHUB_WORKSPACE/patches/studio-ble-discovery.patch"
           git -C /tmp/gridroll-workspace/zmk apply "$GITHUB_WORKSPACE/patches/studio-ble-discovery.patch"
           python3 scripts/test_studio_ble.py --source /tmp/gridroll-workspace/zmk/app/src/ble.c --uuid /tmp/gridroll-workspace/zmk/app/src/studio/uuid.h
+      - name: Apply and test split peripheral discovery power policy
+        run: |
+          git -C /tmp/gridroll-workspace/zmk apply --check "$GITHUB_WORKSPACE/patches/split-scan.patch"
+          git -C /tmp/gridroll-workspace/zmk apply "$GITHUB_WORKSPACE/patches/split-scan.patch"
+          python3 scripts/test_split_scan.py --source /tmp/gridroll-workspace/zmk/app/src/split/bluetooth/central.c
       - name: Build left, right, diagnostic and settings-reset firmware
         run: python3 scripts/build_firmware.py --workspace /tmp/gridroll-workspace --out artifacts
       - name: Prepare three-file firmware package
