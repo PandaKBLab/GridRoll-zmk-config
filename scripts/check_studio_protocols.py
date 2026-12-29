@@ -137,6 +137,47 @@ def cross_decode_encoder(frontend, firmware):
     assert decoded.get_sensors.sensors[0].name == "encoder"
 
 
+def cross_decode_editor(name, frontend, firmware):
+    """Exercise a DYA edit and a device list reply, with no preloaded actions."""
+    request = message(frontend, "Request")
+    response = message(firmware, "Response")
+    if name == "runtime_combo":
+        edit = request.set_combo
+        edit.index, edit.enabled, edit.persist = 7, True, True
+        edit.key_positions.extend([1, 46])
+        edit.behavior.behavior_id, edit.behavior.param1 = 42, 40
+        item = response.list_combos.combos.add()
+        item.index, item.name, item.enabled = 7, "Pair", True
+        item.key_positions.extend(edit.key_positions)
+    elif name == "runtime_macro":
+        edit = request.set_macro_step
+        edit.slot, edit.step_index, edit.persist = 7, 0, True
+        edit.step.tap.behavior_id, edit.step.tap.param1 = 42, 4
+        item = response.list_macros.macros.add()
+        item.slot, item.name = 7, "Macro"
+    else:
+        assert name == "runtime_tapdance"
+        edit = request.set
+        edit.index, edit.tap_count, edit.persist = 15, 3, True
+        edit.binding.behavior_id, edit.binding.param1 = 42, 5
+        item = response.list.entries.add()
+        item.index, item.name = 15, "Triple"
+
+    decoded = message(firmware, "Request")
+    decoded.ParseFromString(request.SerializeToString())
+    reply = message(frontend, "Response")
+    reply.ParseFromString(response.SerializeToString())
+    if name == "runtime_combo":
+        assert decoded.set_combo.persist and list(decoded.set_combo.key_positions) == [1, 46]
+        assert decoded.set_combo.behavior.param1 == 40 and reply.list_combos.combos[0].index == 7
+    elif name == "runtime_macro":
+        assert decoded.set_macro_step.persist and decoded.set_macro_step.step.tap.param1 == 4
+        assert decoded.set_macro_step.slot == 7 and reply.list_macros.macros[0].name == "Macro"
+    else:
+        assert decoded.set.persist and decoded.set.tap_count == 3 and decoded.set.index == 15
+        assert decoded.set.binding.param1 == 5 and reply.list.entries[0].name == "Triple"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, required=True)
@@ -163,6 +204,14 @@ def main():
                 handler = (args.workspace / "zmk-behavior-runtime-sensor-rotate"
                            / "src/studio/custom_handler.c").read_text()
                 assert "ZMK_RPC_CUSTOM_SUBSYSTEM(cormoran_rsr," in handler
+            if entry["name"] in ("runtime_combo", "runtime_macro", "runtime_tapdance"):
+                cross_decode_editor(entry["name"], frontend, firmware)
+                module = Path(entry["firmware_path"]).parts[0]
+                handler = (args.workspace / module / "src/studio" / (entry["name"] + "_handler.c")).read_text()
+                assert f"ZMK_RPC_CUSTOM_SUBSYSTEM({entry['subsystem']}," in handler
+                if entry["name"] == "runtime_tapdance":
+                    assert "global->api_version = 2;" in handler
+                print(f"DYA {entry['subsystem']}: edit and list cross-decoding passed")
             print(f"DYA {entry['name']}: {messages} messages / {fields} fields compatible")
     print("DYA Studio protocol and processor read/write cross-decoding passed")
 

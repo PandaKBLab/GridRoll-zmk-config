@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "gridroll.dtsi"
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
 &kscan0 {
     row-gpios = <&gpio1 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
         <&gpio0 30 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,

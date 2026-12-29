@@ -109,15 +109,19 @@ Assign keys and a layer trigger as described for [L4](#layer-4).
 
 ## Combos
 
-The default keymap defines no simultaneous-press ZMK combos. Fn shortcuts work by holding a layer key and then pressing the target key. Trackball movement can also activate Mouse automatically.
+No combos are active by default. In DYA Studio, open **Keymap → Combos**, select the keys to press together, choose an action and save. You can configure up to **8 combos**.
+
+Fn shortcuts work by holding a layer key and then pressing the target key. Trackball movement can also activate Mouse automatically.
 
 ## Macros
 
-The default keymap defines no ZMK macros.
+The default layout has no macro or tap dance assigned. In DYA Studio’s **Keymap**, use **Macros** for up to **8** action sequences and **Tapdances** for up to **16** behaviors that vary by tap count. Assign each new macro or tap dance to a key, then select **Save**. Standard ZMK Studio remains available for key remapping.
 
 ## Other key behaviors
 
 On the left encoder, clockwise scrolls up and counterclockwise scrolls down in L0–L2. In L3, those directions raise and lower the volume. Pressing it in Base sends a middle click.
+
+Keep the encoder’s **Tap Time** at **5 ms** for `wheel_up` and `wheel_down`. Each step sends one scroll event immediately. DYA’s 16 ms hint applies to periodic scrolling or pointer movement (`&msc` or `&mmv`). If you switch to those, use a tap time longer than the trigger period, for example **20 ms** for a **16 ms** period.
 
 ### Trackball and mouse controls
 
@@ -139,7 +143,7 @@ For **wireless DYA/Studio** on the currently paired computer: select BLE output 
 
 The previous firmware stopped advertising once the host connected, which can hide a working keyboard from the browser picker. The update adds bounded connected-host discovery plus the Studio service UUID in scan response, while retaining normal keyboard/battery/name discovery. Actual Windows/browser GATT connection and saved-setting behavior still require device verification. See [wireless settings steps and limits](docs/studio-wireless.md).
 
-DYA supports mouse/scroll and per-layer encoder settings. CI checks three pinned extension protocols and compiled unlocked transports; unimplemented sensor imaging features are not implied.
+DYA supports mouse/scroll and per-layer encoder settings. CI checks the pinned extension protocols and compiled unlocked transports. Sensor imaging is not supported.
 
 ## LEDs, power and wake
 

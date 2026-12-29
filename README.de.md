@@ -111,19 +111,23 @@ Tasten und Ebenenzugriff wie für [L4](#layer-4) beschrieben belegen.
 
 ## Tastenkombinationen
 
-Die Standardbelegung enthält keine ZMK-Kombos für gleichzeitig gedrückte Tasten. Für Fn-Kürzel die Ebenentaste halten und dann die Zieltaste drücken. Eine Ballbewegung kann Mouse auch automatisch aktivieren.
+Ab Werk sind keine Kombos eingerichtet. In DYA Studio unter **Keymap → Combos** die gleichzeitig zu drückenden Tasten und die gewünschte Aktion auswählen und speichern. Bis zu **8 Kombos** sind möglich.
+
+Für Fn-Kürzel die Ebenentaste halten und dann die Zieltaste drücken. Eine Ballbewegung kann Mouse auch automatisch aktivieren.
 
 <a name="macros"></a>
 
 ## Makros
 
-Die Standardbelegung enthält keine ZMK-Makros.
+Ab Werk sind weder Makros noch Tap Dances zugewiesen. Unter **Keymap** in DYA Studio lassen sich in **Macros** bis zu **8** Aktionsfolgen und in **Tapdances** bis zu **16** Belegungen je nach Anzahl der Tastendrücke einrichten. Das neue Makro oder den Tap Dance einer Taste zuweisen und **Save** wählen. Die normale Tastenbelegung lässt sich weiterhin in ZMK Studio bearbeiten.
 
 <a name="other-key-behaviors"></a>
 
 ## Weitere Tastenfunktionen
 
 Der linke Drehgeber scrollt in L0–L2 im Uhrzeigersinn nach oben und gegen den Uhrzeigersinn nach unten. In L3 regelt er die Lautstärke. Drücken sendet in Base einen Mittelklick.
+
+Für `wheel_up` und `wheel_down` genügt eine **Tap Time** von **5 ms**. Jede Rastung des Drehgebers sendet sofort einen Scrollschritt. Der 16-ms-Hinweis in DYA betrifft periodisches Scrollen oder Bewegen des Mauszeigers (`&msc` oder `&mmv`). Dafür eine längere Zeit als das tatsächliche Auslöseintervall wählen, etwa **20 ms** bei einem Intervall von **16 ms**.
 
 ### Trackball
 

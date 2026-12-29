@@ -111,19 +111,23 @@ Affectez les touches et un accès à la couche comme pour [L4](#layer-4).
 
 ## Combinaisons
 
-Aucune combinaison ZMK à pression simultanée par défaut. Pour un raccourci Fn, maintenez la touche de couche puis pressez la touche cible. Le trackball peut aussi activer Mouse automatiquement.
+Aucune combinaison n’est prédéfinie. Dans DYA Studio, ouvrez **Keymap → Combos**, sélectionnez les touches à presser simultanément et l’action à effectuer, puis enregistrez. Vous pouvez définir jusqu’à **8 combinaisons**.
+
+Pour un raccourci Fn, maintenez la touche de couche puis pressez la touche cible. Le trackball peut aussi activer Mouse automatiquement.
 
 <a name="macros"></a>
 
 ## Macros
 
-Aucune macro ZMK par défaut.
+Par défaut, aucune macro ni action par appuis multiples n’est affectée à une touche. Dans **Keymap** de DYA Studio, **Macros** permet de créer jusqu’à **8 séquences** et **Tapdances** jusqu’à **16 comportements** qui varient selon le nombre d’appuis. Affectez chaque macro ou Tap Dance à une touche, puis cliquez sur **Save**. ZMK Studio reste disponible pour modifier les touches.
 
 <a name="other-key-behaviors"></a>
 
 ## Autres fonctions des touches
 
 L’encodeur gauche fait défiler vers le haut ou le bas (sens horaire ou antihoraire) en L0–L2, règle le volume en L3 et produit un clic central à la pression dans Base.
+
+Pour `wheel_up` et `wheel_down`, laissez **Tap Time** à **5 ms**. Chaque cran de l’encodeur envoie immédiatement un pas de défilement. L’indication de 16 ms dans DYA concerne le défilement ou le déplacement périodique du pointeur (`&msc` ou `&mmv`). Dans ce cas, choisissez une durée supérieure à la période de déclenchement, par exemple **20 ms** pour une période de **16 ms**.
 
 Le trackball est réglé à **798 CPI natifs**. La protection de frappe est de 200 ms. Mouse se désactive après 1 200 ms d’inactivité de la souris et reste actif pendant un glisser. Le mode précision équivaut à environ 200 DPI avec le facteur DYA 1/1. DYA permet de régler le pointeur, le défilement et l’encodeur.
 

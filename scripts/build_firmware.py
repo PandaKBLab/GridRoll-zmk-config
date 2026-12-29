@@ -2,6 +2,7 @@
 """Build and validate all application artifacts with the locked west workspace."""
 import argparse, os, re, shutil, subprocess, sys
 import yaml
+from intelhex import IntelHex
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 TARGETS={entry["artifact-name"].removeprefix("GridRoll-"): entry
@@ -43,8 +44,21 @@ for name,entry in TARGETS.items():
                      "CONFIG_ZMK_BATTERY_VOLTAGE_DIVIDER=y", "CONFIG_ADC_NRFX_SAADC=y",
                      "CONFIG_BT_GATT_SERVICE_CHANGED=y"]:
             assert flag in config.splitlines(), f"{name}: missing {flag}"
-    if name in ("right","right-diagnostics"):
-        dts=(build/"zephyr/zephyr.dts").read_text()
+    central = name in ("right", "right-diagnostics")
+    dts = (build/"zephyr/zephyr.dts").read_text()
+    # Check the actual flash image, excluding strings only present in debug info.
+    firmware = IntelHex(str(build/"zephyr/zephyr.hex"))
+    segments = [firmware.tobinstr(start=lo, end=hi-1) for lo, hi in firmware.segments()]
+    for editor in ("combo", "macro", "tapdance"):
+        flag = f"CONFIG_ZMK_RUNTIME_{editor.upper()}"
+        for option in (flag, flag + "_STUDIO_RPC"):
+            assert (f"{option}=y" in config.splitlines()) == central, (name, option)
+        identifier = f"cormoran__runtime_{editor}".encode() + b"\x00"
+        assert any(identifier in data for data in segments) == central, (name, identifier)
+    for editor in ("macro", "tapdance"):
+        compatible = f'compatible = "cormoran,zmk-behavior-runtime-{editor}"'
+        assert (compatible in dts) == central, (name, compatible)
+    if central:
         for layer in ["Base", "Mouse", "Symbols", "Function", "Empty 4", "Empty 5", "Empty 6", "Empty 7"]:
             assert f'display-name = "{layer}";' in dts, f"{name}: missing compiled layer {layer}"
         assert 'compatible = "zmk,behavior-runtime-sensor-rotate";' in dts
@@ -59,6 +73,12 @@ for name,entry in TARGETS.items():
                      "CONFIG_ZMK_STUDIO_RPC=y", "CONFIG_ZMK_STUDIO_TRANSPORT_UART=y",
                      "CONFIG_ZMK_STUDIO_TRANSPORT_BLE=y",
                      "CONFIG_ZMK_CUSTOM_SETTINGS=y", "CONFIG_ZMK_CUSTOM_SETTINGS_STUDIO_RPC=y",
+                     "CONFIG_ZMK_CUSTOM_SETTINGS_KEYSPACE=y", "CONFIG_ZMK_CUSTOM_SETTINGS_LARGE_VALUES=y",
+                     "CONFIG_ZMK_CUSTOM_SETTINGS_LARGE_VALUE_MAX_SIZE=256",
+                     "CONFIG_ZMK_BEHAVIOR_METADATA=y", "CONFIG_ZMK_BEHAVIOR_LOCAL_IDS=y",
+                     "CONFIG_ZMK_RUNTIME_COMBO_MAX_COMBOS=8", "CONFIG_ZMK_RUNTIME_MACRO_COUNT=8",
+                     "CONFIG_ZMK_RUNTIME_MACRO_MAX_BYTES=256", "CONFIG_ZMK_RUNTIME_TAPDANCE_MAX_TAPDANCES=16",
+                     "CONFIG_MAIN_STACK_SIZE=3072",
                      "CONFIG_ZMK_RUNTIME_SENSOR_ROTATE=y",
                      "CONFIG_ZMK_RUNTIME_SENSOR_ROTATE_STUDIO_RPC=y",
                      "CONFIG_GRIDROLL_USB_AUTO_OUTPUT=y",
@@ -81,6 +101,8 @@ for name,entry in TARGETS.items():
                      "CONFIG_ZMK_STUDIO_TRANSPORT_BLE_PREF_LATENCY=0",
                      "CONFIG_GRIDROLL_PAW3222_BLE_REPORT_INTERVAL_MS=8"]:
             assert flag in config.splitlines(), f"{name}: missing {flag}"
+        id_mode = next(l for l in config.splitlines() if l.startswith("CONFIG_ZMK_BEHAVIOR_LOCAL_ID_TYPE_") and l.endswith("=y"))
+        print(f"{stem}: DYA combo/macro/tapdance linked, {id_mode}, battery sleep 1800000 ms", flush=True)
         for flag in ["CONFIG_ZMK_STUDIO_LOCK_ON_DISCONNECT=y",
                      "CONFIG_ZMK_STUDIO_LOCK_BLE_DIRECT_ADVERTISING_ON_UNLOCK=y"]:
             assert flag not in config.splitlines(), f"{name}: unwanted {flag}"

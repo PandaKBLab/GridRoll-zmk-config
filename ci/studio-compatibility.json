@@ -23,6 +23,30 @@
       "frontend_blob": "1974d4d0e3468f8f8f68bc39855159237e8b632f",
       "firmware_path": "zmk-feature-custom-settings/proto/cormoran/zmk/custom_settings/custom_settings.proto",
       "firmware_blob": "1974d4d0e3468f8f8f68bc39855159237e8b632f"
+    },
+    {
+      "name": "runtime_combo",
+      "subsystem": "cormoran__runtime_combo",
+      "frontend_path": "proto/cormoran/runtime_combo/runtime_combo.proto",
+      "frontend_blob": "7f02960ced8efdb5759a713149db544e7dee036b",
+      "firmware_path": "zmk-feature-runtime-combo/proto/cormoran/runtime_combo/runtime_combo.proto",
+      "firmware_blob": "7f02960ced8efdb5759a713149db544e7dee036b"
+    },
+    {
+      "name": "runtime_macro",
+      "subsystem": "cormoran__runtime_macro",
+      "frontend_path": "proto/cormoran/runtime_macro/runtime_macro.proto",
+      "frontend_blob": "bff202748e0cdbd0e504133d23f3e06bf497b778",
+      "firmware_path": "zmk-feature-runtime-macro/proto/cormoran/runtime_macro/runtime_macro.proto",
+      "firmware_blob": "48a5934bf5569cdc9b19207733eb0ae5e3cffc8f"
+    },
+    {
+      "name": "runtime_tapdance",
+      "subsystem": "cormoran__runtime_tapdance",
+      "frontend_path": "proto/cormoran/runtime_tapdance/runtime_tapdance.proto",
+      "frontend_blob": "8d7d3ca2331f04c92898dc3ac42a002113fb2387",
+      "firmware_path": "zmk-feature-runtime-tapdance/proto/cormoran/runtime-tapdance/runtime_tapdance.proto",
+      "firmware_blob": "8d7d3ca2331f04c92898dc3ac42a002113fb2387"
     }
   ]
 }

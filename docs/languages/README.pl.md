@@ -111,19 +111,23 @@ Przypisz klawisze i dostęp do warstwy tak jak w [L4](#layer-4).
 
 ## Kombinacje klawiszy
 
-Domyślny układ nie zawiera kombinacji ZMK uruchamianych równoczesnym naciśnięciem. Skróty Fn działają przez przytrzymanie klawisza warstwy, a następnie naciśnięcie klawisza docelowego. Ruch kulki może także automatycznie włączyć Mouse.
+Domyślnie nie ma przypisanych kombinacji. W DYA Studio otwórz **Keymap → Combos**, wybierz klawisze do równoczesnego naciśnięcia i działanie, a następnie zapisz zmiany. Możesz skonfigurować do **8 kombinacji**.
+
+Skróty Fn działają przez przytrzymanie klawisza warstwy, a następnie naciśnięcie klawisza docelowego. Ruch kulki może także automatycznie włączyć Mouse.
 
 <a name="macros"></a>
 
 ## Makra
 
-Domyślny układ nie zawiera makr ZMK.
+Domyślnie do klawiszy nie są przypisane makra ani działania zależne od liczby naciśnięć. W widoku **Keymap** w DYA Studio użyj **Macros**, aby utworzyć do **8 sekwencji** działań, oraz **Tapdances**, aby skonfigurować do **16 zestawów** działań zależnych od liczby naciśnięć. Przypisz każde makro lub Tap Dance do klawisza i wybierz **Save**. Do zwykłej zmiany przypisań nadal można używać ZMK Studio.
 
 <a name="other-key-behaviors"></a>
 
 ## Pozostałe działania klawiszy
 
 Lewy enkoder przewija w górę lub w dół (obrót zgodny lub przeciwny do ruchu wskazówek zegara) w L0–L2 i reguluje głośność w L3. Naciśnięcie w Base działa jak środkowy przycisk myszy.
+
+Dla `wheel_up` i `wheel_down` pozostaw **Tap Time** na poziomie **5 ms**. Każdy skok enkodera natychmiast wysyła jedno zdarzenie przewijania. Wskazówka DYA dotycząca 16 ms odnosi się do okresowego przewijania lub przesuwania wskaźnika (`&msc` lub `&mmv`). W takim przypadku ustaw czas dłuższy niż okres wyzwalania, na przykład **20 ms** dla okresu **16 ms**.
 
 Natywna rozdzielczość to **798 CPI**. Ochrona pisania trwa 200 ms. Mouse wyłącza się po 1200 ms bez czynności myszy i pozostaje aktywna podczas przeciągania. Tryb precyzyjny przy skali DYA 1/1 odpowiada około 200 DPI. W DYA można regulować wskaźnik, przewijanie i enkoder.
 

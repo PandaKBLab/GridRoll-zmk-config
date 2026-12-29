@@ -111,19 +111,23 @@ Asigna las teclas y el acceso a la capa como en [L4](#layer-4).
 
 ## Combinaciones
 
-El mapa de fábrica carece de combos ZMK de pulsación simultánea. Para los atajos con Fn, mantén la tecla de capa y pulsa la tecla objetivo. La bola también puede activar Mouse automáticamente.
+No hay combinaciones predefinidas. En DYA Studio, abre **Keymap → Combos**, elige las teclas que pulsarás a la vez y la acción que activarán, y guarda los cambios. Puedes configurar hasta **8 combinaciones**.
+
+Para los atajos con Fn, mantén la tecla de capa y pulsa la tecla objetivo. La bola también puede activar Mouse automáticamente.
 
 <a name="macros"></a>
 
 ## Macros
 
-La distribución de fábrica no define macros ZMK.
+El mapa de fábrica no asigna macros ni acciones por pulsaciones múltiples. En **Keymap** de DYA Studio, usa **Macros** para crear hasta **8 secuencias** y **Tapdances** para configurar hasta **16 comportamientos** que varían según el número de pulsaciones. Asigna cada macro o Tap Dance a una tecla y pulsa **Save**. También puedes seguir usando ZMK Studio para reasignar teclas.
 
 <a name="other-key-behaviors"></a>
 
 ## Otras funciones de las teclas
 
 El codificador izquierdo desplaza hacia arriba o hacia abajo (giro horario o antihorario) en L0–L2 y ajusta el volumen en L3. Al pulsarlo en Base hace clic central.
+
+Mantén **Tap Time** en **5 ms** para `wheel_up` y `wheel_down`. Cada paso del codificador envía de inmediato un evento de desplazamiento. El aviso de 16 ms de DYA se aplica al desplazamiento o movimiento periódico del puntero (`&msc` o `&mmv`). Si eliges estas acciones, usa un tiempo mayor que el periodo de activación, por ejemplo **20 ms** para un periodo de **16 ms**.
 
 El trackball usa **798 CPI nativos**. Hay 200 ms de protección al escribir. Mouse se desactiva tras 1200 ms sin actividad del ratón y permanece activo durante el arrastre. El modo de precisión equivale a unos 200 DPI con escala 1/1 en DYA. DYA permite ajustar el puntero, el desplazamiento y el codificador.
 

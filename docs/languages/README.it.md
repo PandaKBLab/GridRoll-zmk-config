@@ -111,19 +111,23 @@ Assegna i tasti e l’accesso al livello come in [L4](#layer-4).
 
 ## Combinazioni
 
-La mappa predefinita non definisce combinazioni ZMK a pressione simultanea. Per le scorciatoie Fn, tieni premuto il tasto del livello e premi il tasto desiderato. La sfera può anche attivare Mouse automaticamente.
+Non ci sono combinazioni predefinite. In DYA Studio apri **Keymap → Combos**, scegli i tasti da premere insieme e l’azione da eseguire, quindi salva. Puoi impostare fino a **8 combinazioni**.
+
+Per le scorciatoie Fn, tieni premuto il tasto del livello e premi il tasto desiderato. La sfera può anche attivare Mouse automaticamente.
 
 <a name="macros"></a>
 
 ## Macro
 
-La mappa predefinita non definisce macro ZMK.
+La mappa predefinita non assegna macro o azioni a pressioni multiple. In **Keymap** di DYA Studio, usa **Macros** per creare fino a **8 sequenze** e **Tapdances** per definire fino a **16 comportamenti** che variano in base al numero di pressioni. Assegna ogni macro o Tap Dance a un tasto e seleziona **Save**. Puoi continuare a usare ZMK Studio per rimappare i tasti.
 
 <a name="other-key-behaviors"></a>
 
 ## Altre funzioni dei tasti
 
 L’encoder sinistro scorre verso l’alto o il basso (rotazione oraria o antioraria) in L0–L2 e regola il volume in L3. Premendolo in Base si ottiene il clic centrale.
+
+Per `wheel_up` e `wheel_down` lascia **Tap Time** a **5 ms**. Ogni scatto dell’encoder invia subito un evento di scorrimento. L’avviso di 16 ms di DYA riguarda lo scorrimento o il movimento periodico del puntatore (`&msc` o `&mmv`). Per queste azioni scegli una durata superiore al periodo di attivazione, ad esempio **20 ms** se il periodo è di **16 ms**.
 
 La risoluzione nativa è **798 CPI**. La protezione durante la digitazione dura 200 ms. Mouse si disattiva dopo 1200 ms senza attività del mouse e resta attivo durante il trascinamento. In modalità precisione, con scala DYA 1/1, equivale a circa 200 DPI. DYA permette di regolare puntatore, scorrimento ed encoder.
 

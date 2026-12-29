@@ -111,19 +111,23 @@ Configure as teclas e o acesso à camada como em [L4](#layer-4).
 
 ## Combos
 
-O mapa padrão não define combos do ZMK de acionamento simultâneo. Nos atalhos Fn, segure a tecla de camada e toque na tecla desejada. A bola também pode ativar Mouse automaticamente.
+Não há combos predefinidos. No DYA Studio, abra **Keymap → Combos**, selecione as teclas que serão pressionadas juntas, escolha a ação e salve. É possível configurar até **8 combos**.
+
+Nos atalhos Fn, segure a tecla de camada e toque na tecla desejada. A bola também pode ativar Mouse automaticamente.
 
 <a name="macros"></a>
 
 ## Macros
 
-O mapa padrão não define macros do ZMK.
+O mapa padrão não atribui macros nem ações por toques múltiplos às teclas. Em **Keymap** no DYA Studio, use **Macros** para criar até **8 sequências** e **Tapdances** para configurar até **16 comportamentos** que variam conforme o número de toques. Atribua cada macro ou Tap Dance a uma tecla e clique em **Save**. O ZMK Studio continua disponível para remapear as teclas.
 
 <a name="other-key-behaviors"></a>
 
 ## Outras funções das teclas
 
 O encoder esquerdo rola para cima ou para baixo (sentido horário ou anti-horário) em L0–L2 e ajusta o volume em L3. Pressioná-lo na Base envia clique do meio.
+
+Mantenha o **Tap Time** em **5 ms** para `wheel_up` e `wheel_down`. Cada passo do encoder envia um evento de rolagem imediato. O aviso de 16 ms do DYA se aplica à rolagem ou ao movimento periódico do ponteiro (`&msc` ou `&mmv`). Se usar essas ações, escolha um tempo maior que o período de acionamento, por exemplo **20 ms** para um período de **16 ms**.
 
 A resolução nativa é de **798 CPI**. A proteção de digitação dura 200 ms. Mouse sai após 1200 ms de inatividade do mouse e permanece ativa durante um arraste. Com escala DYA de 1/1, o modo de precisão equivale a cerca de 200 DPI. O DYA ajusta ponteiro, rolagem e encoder.
 

@@ -4,6 +4,9 @@
 - Zephyr: Apache-2.0, https://github.com/zmkfirmware/zephyr.
 - Runtime input processor / custom settings: MIT, https://github.com/cormoran.
 - Runtime sensor rotate: MIT, https://github.com/cormoran/zmk-behavior-runtime-sensor-rotate.
+- Runtime combo, macro and tap dance: MIT, https://github.com/cormoran/zmk-feature-runtime-combo,
+  https://github.com/cormoran/zmk-feature-runtime-macro and
+  https://github.com/cormoran/zmk-feature-runtime-tapdance.
 - Default key arrangement follows conventional Planck QWERTY/Lower/Raise concepts;
   the ZMK keymap and behaviors are independent implementations, with no QMK code imported.
 - The pinned runtime-input processor receives a scoped MIT-compatible temp-layer

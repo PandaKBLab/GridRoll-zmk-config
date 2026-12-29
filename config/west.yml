@@ -25,5 +25,14 @@ manifest:
     - name: zmk-behavior-runtime-sensor-rotate
       remote: cormoran
       revision: 8b1125ed676c1f5e14145d217984f33d0ebdcef4
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: 05eb97b1cc6f8833cb6ef7f56bd6e84f18990b96
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: f8a15d176b9caec3c279c637463faa9ba8056f6d
+    - name: zmk-feature-runtime-tapdance
+      remote: cormoran
+      revision: e1f0fa2c8b0d72434e2277e07e7dddb4ce071ce8
   self:
     path: config
