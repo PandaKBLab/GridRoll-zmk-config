@@ -39,8 +39,9 @@ a new valid sample rather than treating the initial cached 0% as a measurement.
 
 USB power is detected from the MCU's existing hardware VBUS status on both
 halves. The left retains its peripheral role and does not enable a USB data
-stack. USB-powered halves avoid timed deep sleep; on battery, the existing
-30-second idle / 15-minute deep sleep and matrix-key wake remain unchanged.
+stack. USB-powered halves avoid timed deep sleep. On battery, each half idles
+after 30 seconds and enters deep sleep after 30 minutes. A local matrix key
+can wake that half.
 LED work never reports fake key, encoder or pointing input to keep the keyboard
 awake. Normal connected red-off operation has no periodic LED work; the existing
 ZMK activity timer and native battery schedule remain in use.

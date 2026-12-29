@@ -25,9 +25,9 @@ movement after idle does not reopen it. Window expiry does not deliberately
 disconnect an already established GATT session, and normal pairing/reconnect
 advertising remains available when the selected host is disconnected.
 
-This feature does not fake keyboard activity or prevent battery sleep. Save
-wireless edits before the existing 15-minute battery sleep timeout; key wake and
-30-second idle behavior remain. Actual host behavior needs testing.
+Studio discovery does not generate keyboard activity. Save wireless edits before
+the 30-minute battery sleep timeout. The 30-second idle timeout and local key
+wake remain enabled. Actual host behavior needs testing.
 
 ## Why the working keyboard could be missing
 

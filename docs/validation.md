@@ -1,5 +1,11 @@
 # Validation status
 
+## Split wake and reconnection (2026-12-29)
+
+Battery operation keeps the 30-second idle timeout and now uses 30 minutes of inactivity for deep sleep on each half. Previous builds through #17 used 15 minutes. Once both halves are asleep, press a key on each half in either order. The left sends input via the right, so the wake keystroke may not reach the computer.
+
+[Build #18](https://github.com/PandaKBLab/GridRoll-zmk-config/actions/runs/52485844629) on [5f7dfcd](https://github.com/PandaKBLab/GridRoll-zmk-config/commit/5f7dfcd2d8169f83b880618e7e8e267f74a38cfe) checks the compiled timeouts on both halves. The simulated controller exercises both wake orders, directed advertising timeout, bounded startup retries and 50 reconnect cycles. See the [hardware test procedure](maintenance.md#低功耗深睡与唤醒) to measure current and time to first input. Waking a sleeping computer is a separate test.
+
 ## Split typing over USB (2026-12-21)
 
 The right half requests a 7.5 ms split interval with zero peripheral latency. CI checks the generated configuration for both roles, including the diagnostic central, and checks the scan and split queue sizes. Hardware verification is pending for sustained input, ordering, key releases and connected-idle current. See the [USB typing test](maintenance.md#左手连续输入延迟排查). A firmware build cannot establish the cause of a one-second delay or measure end-to-end timing.
@@ -54,7 +60,7 @@ CI checks both DYA extension schemas against frontend source snapshot **3a025993
 
 The successful build checked 65 messages / 156 fields for runtime-input processing and 32 messages / 96 fields for custom settings; both schemas and processor read/write cross-decoding passed. Compiled configuration assertions confirmed disabled Studio locking, no idle/disconnect relocking, both transports and the required RPC extensions. The production right image links 336,576 bytes of FLASH (41.50% of the application region) and 119,416 bytes of RAM (45.55% of 256 KiB). These are static link allocations, not measured peak stack usage or a device stress test.
 
-The firmware uses GridRoll for its keyboard, BLE and USB name, corrects the reported PAW3222 mounting orientation before DYA processing, and enables 30-second idle / 15-minute battery deep sleep. The right half retains ZMK Studio and the USB RPC transport. Both halves retain matrix-key wake.
+That build used GridRoll for its keyboard, BLE and USB name, corrected the reported PAW3222 mounting orientation before DYA processing, and enabled 30-second idle / 15-minute battery deep sleep. The right half retains ZMK Studio and the USB RPC transport. Both halves retain matrix-key wake.
 
 Software checks cover firmware-required GPIO reservations and keymap structure, SDIO error recovery, all four trackball directions and signed limits, compiled names and roles, BLE/Studio flags, sleep timeouts, and HEX/UF2 address consistency.
 
@@ -104,7 +110,7 @@ During host-discovery troubleshooting, the user powered off the left half and re
 | Bluetooth host input | Pair a computer and use both halves on battery | Battery-powered host connection user-reported; complete input test pending |
 | BLE trackball latency | Compare continuous motion, stop response and scrolling with USB | Previous build stutter user-reported; new software checks passed, flash/physical test pending |
 | Split input | With USB on the right, rapid left taps and alternating left/right presses arrive in order, including releases | Bursts and delays over one second reported before the split parameter change. Retest pending. |
-| Split reconnect | Both halves reconnect after power cycling and sleep | Cycle and sleep tests pending |
+| Split reconnect | Both halves reconnect after power cycling and sleep | Simulated discovery and recovery passed. Physical cycle and sleep tests pending |
 | ZMK Studio | Right USB connects; edit/save without unlock and reconnect without relocking | Compiled unlocked policy, transports and RPC checks passed; physical test pending |
 | DYA | Keymap, mouse/scroll and encoder RPC work without unlock; saved values survive restart | Extension schema, read/write cross-decoding and compiled RPC checks passed; physical test pending |
 | Wireless Studio discovery | Paired HID still works; Fn+C then Fn+V makes GridRoll visible, connects, edits and saves; no extra advertising after idle/expiry | Native advertising, UUID, packet and window-policy checks passed; Windows/browser/GATT and current pending |
