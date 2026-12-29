@@ -47,7 +47,7 @@ for name,entry in TARGETS.items():
     central = name in ("right", "right-diagnostics")
     dts = (build/"zephyr/zephyr.dts").read_text()
     # Check the actual flash image, excluding strings only present in debug info.
-    firmware = IntelHex(str(build/"zephyr/zephyr.hex"))
+    firmware = IntelHex(str(build/"zephyr/zmk.hex"))
     segments = [firmware.tobinstr(start=lo, end=hi-1) for lo, hi in firmware.segments()]
     for editor in ("combo", "macro", "tapdance"):
         flag = f"CONFIG_ZMK_RUNTIME_{editor.upper()}"
