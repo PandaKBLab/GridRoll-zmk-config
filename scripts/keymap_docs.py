@@ -140,7 +140,7 @@ def outputs():
         "",
         "Updates intentionally preserve pairing and saved Studio/DYA values. To adopt this full four-layer layout, first record your current bindings, then use ZMK Studio's keymap Restore Stock Settings action and save. Do not flash settings-reset. Review DYA encoder assignments separately: L0–L2 wheel up/down, L3 volume up/down, L4–L7 no action; old encoder overrides survive a keymap restore. Keep mouse Temp-layer target 1 / guard 200 / expiry 1200 and normal scale 1/1 for about 800 DPI.",
         "",
-        "采用新配列时先记录现有键位，再在 ZMK Studio 恢复默认键位并保存；不要刷 reset。DYA 旋钮参数独立保存：L0～L2 为 CW 上滚、CCW 下滚，L3 为音量加减，L4～L7 为无动作。旧参数需单独更新。电池 30s 空闲、15min 深睡与按键唤醒保留；BLE 设置期间也应及时保存，不用灯效或广播伪造活动阻止休眠。",
+        "采用新配列时先记录现有键位，再在 ZMK Studio 恢复默认键位并保存；不要刷 reset。DYA 旋钮参数独立保存：L0～L2 为 CW 上滚、CCW 下滚，L3 为音量加减，L4～L7 为无动作。旧参数需单独更新。电池 30s 空闲、30min 深睡与按键唤醒保留；BLE 设置期间也应及时保存，不用灯效或广播伪造活动阻止休眠。",
         "",
         "| Layer | Purpose | Access from Base | Encoder CW / CCW |",
         "|---|---|---|---|"

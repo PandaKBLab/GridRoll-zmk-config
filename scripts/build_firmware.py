@@ -36,7 +36,7 @@ for name,entry in TARGETS.items():
                      "CONFIG_ZMK_BLE=y", "CONFIG_ZMK_SPLIT=y",
                      "CONFIG_ZMK_SPLIT_BLE=y", "CONFIG_ZMK_KSCAN_EVENT_QUEUE_SIZE=16",
                      "CONFIG_ZMK_SLEEP=y", "CONFIG_ZMK_IDLE_TIMEOUT=30000",
-                     "CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000",
+                     "CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=1800000",
                      "CONFIG_GRIDROLL_STATUS_LED=y", "CONFIG_ZMK_BATTERY_REPORTING=y",
                      "CONFIG_ZMK_BATTERY_REPORT_INTERVAL=60",
                      "CONFIG_ZMK_BATTERY_REPORTING_FETCH_MODE_STATE_OF_CHARGE=y",

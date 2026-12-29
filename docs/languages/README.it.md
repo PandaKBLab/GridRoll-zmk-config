@@ -133,7 +133,7 @@ Entrambi gli editor consentono di modificare la mappa senza un tasto di sblocco.
 
 ## Alimentazione e LED
 
-A batteria, la tastiera entra in inattività dopo 30 s e in sospensione profonda dopo 15 min. Premi un tasto su ciascuna metà in sospensione per riattivarla. Il rosso indica lo stato della connessione a destra o la batteria scarica della metà interessata. Il blu indica il ciclo di carica.
+A batteria, la tastiera entra in inattività dopo 30 s e in sospensione profonda dopo 30 min di inattività. Se entrambe le metà sono in sospensione, premi un tasto su ciascuna, in qualsiasi ordine, per riattivarle. La metà destra deve ricollegarsi alla metà sinistra e al computer per trasmettere i comandi della metà sinistra. La prima pressione di un tasto potrebbe servire solo a riattivare la metà corrispondente. Il rosso indica lo stato della connessione a destra o la batteria scarica della metà interessata. Il blu indica il ciclo di carica.
 
 [Studio senza fili](../studio-wireless.md) · [LED](../led-status.md) · [Compatibilità](../hardware.md) · [Verifica](../validation.md) · [Licenze di terze parti](../../THIRD_PARTY_NOTICES.md)
 

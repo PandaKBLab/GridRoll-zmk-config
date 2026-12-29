@@ -145,7 +145,7 @@ DYA supports mouse/scroll and per-layer encoder settings. CI checks three pinned
 
 Right red: waiting 100 ms/2 s for at most 30 s; connected on 2 s, then off. Each half's own estimated battery ≤15% gives 100 ms/30 s, clearing at ≥20%; USB suppresses it. Idle/sleep turns red off. Blue remains a hardware charging-cycle indication and does not uniquely prove full charge. See [LED policy](docs/led-status.md).
 
-Battery sampling uses the native single sampler every 60 s while active, stops in idle, and refreshes after wake. After **30 s** without input the keyboard idles; after **15 min** on battery it deep-sleeps. Press a key on each sleeping half to wake; ball/encoder motion is not a promised deep-sleep wake source. USB-powered halves remain awake. Save wireless Studio edits before timed battery sleep.
+Battery sampling uses the native single sampler every 60 s while active, stops in idle, and refreshes after wake. The keyboard idles after **30 s** without input and enters deep sleep after **30 min** of inactivity on battery. If both halves are asleep, press a key on each half in either order. The right half must reconnect to the left half and the computer before it can forward left-hand input. The keypress used to wake a half may not register. Moving the ball or turning the encoder may not wake a sleeping half. USB-powered halves remain awake. Save wireless Studio edits before timed battery sleep.
 
 The discovery window creates no artificial activity to defeat sleep. Normal connected use is not permanently advertising for Studio. Existing motion interrupts, 8 ms BLE motion batching, USB immediate output and the requested 7.5 ms host interval remain; the host negotiates actual radio timing. Current and wake reliability need physical testing.
 

@@ -133,7 +133,7 @@ Ambos editores permiten editar sin un gesto de desbloqueo. Para usar [ZMK Studio
 
 ## Alimentación e indicadores
 
-Con batería, el teclado entra en reposo a los 30 s y en suspensión profunda a los 15 min. Pulsa una tecla de cada mitad dormida para reactivarla. El LED rojo señala la conexión en la derecha o batería baja en la mitad correspondiente. El azul señala el ciclo de carga.
+Con batería, el teclado entra en reposo a los 30 s y en suspensión profunda a los 30 min de inactividad. Si ambas mitades están en suspensión, pulsa una tecla de cada mitad en el orden que prefieras para reactivarlas. La mitad derecha debe volver a conectarse a la izquierda y al ordenador para transmitir las pulsaciones de la izquierda. Es posible que la primera pulsación solo sirva para reactivar la mitad correspondiente. El LED rojo señala la conexión en la derecha o batería baja en la mitad correspondiente. El azul señala el ciclo de carga.
 
 [Studio inalámbrico](../studio-wireless.md) · [Indicadores](../led-status.md) · [Compatibilidad](../hardware.md) · [Validación](../validation.md) · [Avisos de licencia](../../THIRD_PARTY_NOTICES.md)
 

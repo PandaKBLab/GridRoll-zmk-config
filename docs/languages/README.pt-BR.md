@@ -133,7 +133,7 @@ Os dois editores permitem editar sem tecla de desbloqueio. Para usar [ZMK Studio
 
 ## Energia e LEDs
 
-Na bateria, o teclado fica ocioso após 30 s e entra em suspensão profunda após 15 min. Pressione uma tecla em cada metade adormecida para acordá-la. O LED vermelho indica a conexão à direita ou bateria fraca na metade correspondente. O azul indica o ciclo de carga.
+Na bateria, o teclado fica ocioso após 30 s e entra em suspensão profunda após 30 min de inatividade. Se as duas metades estiverem em suspensão, pressione uma tecla em cada uma, em qualquer ordem, para reativá-las. A metade direita precisa se reconectar à esquerda e ao computador para transmitir os comandos da metade esquerda. O primeiro toque pode servir apenas para reativar a metade correspondente. O LED vermelho indica a conexão à direita ou bateria fraca na metade correspondente. O azul indica o ciclo de carga.
 
 [Studio sem fio](../studio-wireless.md) · [LEDs](../led-status.md) · [Compatibilidade](../hardware.md) · [Validação](../validation.md) · [Avisos de licenças](../../THIRD_PARTY_NOTICES.md)
 

@@ -133,7 +133,7 @@ Oba edytory działają bez klawisza odblokowania. Dla połączenia przewodowego 
 
 ## Zasilanie i diody
 
-Na akumulatorze klawiatura przechodzi w stan bezczynności po 30 s, a w głęboki sen po 15 min. Wybudź każdą uśpioną połowę jej klawiszem. Czerwona dioda pokazuje połączenie po prawej lub niski poziom akumulatora danej połowy. Niebieska pokazuje cykl ładowania.
+Na akumulatorze klawiatura przechodzi w stan bezczynności po 30 s, a w głęboki sen po 30 min bezczynności. Gdy obie połowy są uśpione, naciśnij po jednym klawiszu na każdej z nich w dowolnej kolejności. Prawa połowa musi ponownie połączyć się z lewą i z komputerem, aby przekazywać naciśnięcia klawiszy z lewej strony. Pierwsze naciśnięcie może posłużyć tylko do wybudzenia danej połowy. Czerwona dioda pokazuje połączenie po prawej lub niski poziom akumulatora danej połowy. Niebieska pokazuje cykl ładowania.
 
 [Bezprzewodowe Studio](../studio-wireless.md) · [Diody](../led-status.md) · [Zgodność](../hardware.md) · [Weryfikacja](../validation.md) · [Licencje zewnętrzne](../../THIRD_PARTY_NOTICES.md)
 

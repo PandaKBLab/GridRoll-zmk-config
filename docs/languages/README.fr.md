@@ -133,7 +133,7 @@ Les deux éditeurs sont accessibles sans geste de déverrouillage. Pour [ZMK Stu
 
 ## Alimentation et voyants
 
-Sur batterie, le clavier passe en veille légère après 30 s et en veille profonde après 15 min. Appuyez sur une touche de chaque moitié endormie pour la réveiller. Le rouge indique la connexion à droite ou une batterie faible sur la moitié concernée. Le bleu indique le cycle de charge.
+Sur batterie, le clavier passe en veille légère après 30 s et en veille profonde après 30 min d’inactivité. Si les deux moitiés sont en veille profonde, appuyez une fois sur une touche de chaque moitié, dans l’ordre de votre choix. La moitié droite doit se reconnecter à la moitié gauche et à l’ordinateur pour transmettre les frappes de gauche. La première frappe, qui sert au réveil, peut ne pas être enregistrée. Le rouge indique la connexion à droite ou une batterie faible sur la moitié concernée. Le bleu indique le cycle de charge.
 
 [Studio sans fil](../studio-wireless.md) · [Voyants](../led-status.md) · [Compatibilité](../hardware.md) · [Validation](../validation.md) · [Avis de licences](../../THIRD_PARTY_NOTICES.md)
 

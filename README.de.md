@@ -139,7 +139,7 @@ Das Erkennungsfenster dauert höchstens **60 Sekunden**. Eine neue BLE-Hostverbi
 
 ## Energie und LEDs
 
-Nach 30s ohne Eingabe Leerlauf, nach 15min im Akkubetrieb Tiefschlaf. Jede schlafende Hälfte per Taste wecken; Ball-/Drehgeberbewegung ist keine zugesicherte Tiefschlaf-Weckquelle. USB-versorgte Hälften bleiben wach. Drahtlose Studio-Änderungen vor dem Schlaf speichern. Das Erkennungsfenster erzeugt keine künstliche Aktivität, dauerhafte Werbung oder zusätzliche Akkupolling-Schleife.
+Nach 30 s ohne Eingabe wechselt die Tastatur in den Leerlauf, im Akkubetrieb nach 30 min ohne Eingabe in den Tiefschlaf. Wenn beide Hälften schlafen, auf jeder Hälfte eine Taste drücken. Die Reihenfolge ist beliebig. Erst wenn die rechte Hälfte wieder mit der linken Hälfte und dem Computer verbunden ist, kann sie Eingaben der linken Hälfte weiterleiten. Der erste Tastendruck zum Aufwecken wird eventuell nicht als Eingabe erkannt. Das Aufwecken aus dem Tiefschlaf per Trackball oder Drehgeber ist nicht garantiert. USB-versorgte Hälften bleiben wach. Drahtlose Studio-Änderungen vor dem Schlaf speichern. Das Erkennungsfenster erzeugt keine künstliche Aktivität, dauerhafte Werbung oder zusätzliche Akkupolling-Schleife.
 
 Rot zeigt rechts den PC-Verbindungszustand und auf jeder Seite deren niedrigen Akkustand; im Leerlauf/Schlaf aus. Blau bleibt die Hardware-Ladezyklusanzeige; Dunkelheit allein beweist keinen vollen Akku. [LED-Regeln](docs/led-status.md). Stromverbrauch, Bediengefühl und Aufwachen müssen am Gerät geprüft werden.
 
